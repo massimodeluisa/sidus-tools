@@ -182,6 +182,7 @@ export const es: TMessages = {
     preview_3d: 'Vista 3D',
     sources: 'Fuentes',
     license: 'Licencia',
+    worked_example: 'Ejemplo resuelto',
     back: 'Herramientas',
     created: 'Creado {{date}}',
     updated: 'Actualizado {{date}}',
@@ -284,6 +285,7 @@ export const es: TMessages = {
     opensource: '100 % open source · sin ánimo de lucro',
     privacy: 'Privacidad',
     cookies: 'Cookies',
+    privacy_choices: 'Tus opciones de privacidad',
     made: 'Hecho con',
     made_by: 'por',
     author: 'Massimo De Luisa',
@@ -292,7 +294,7 @@ export const es: TMessages = {
   },
   cookie: {
     title: 'Cookies',
-    body: 'Usamos cookies de analítica opcionales (Google Analytics vía Tag Manager) para entender cómo se usa SIDUS. El almacenamiento necesario sigue activo. Puedes cambiarlo más tarde desde el pie.',
+    body: 'En la UE, el resto del EEE, el Reino Unido y Suiza, la analítica permanece apagada hasta que pulses Aceptar. En los demás sitios permanece encendida hasta que la apagues. El almacenamiento publicitario permanece apagado. Una elección guardada se conserva y prevalece sobre la región y Global Privacy Control. Puedes reabrirla desde el pie.',
     privacy: 'Aviso de privacidad',
     accept: 'Aceptar',
     reject: 'Rechazar',
@@ -303,25 +305,25 @@ export const es: TMessages = {
       'Cómo SIDUS usa cookies, Google Analytics vía Tag Manager y Cloudflare Web Analytics. Consentimiento, retención y tus derechos.',
     kicker: 'Legal',
     title: 'Privacidad y cookies',
-    updated: 'Última actualización: 17 de agosto de 2026',
+    updated: 'Última actualización: 14 de diciembre de 2026',
     who_title: 'Quiénes somos',
     who_body:
       'SIDUS (sidus.tools) es un proyecto educativo independiente de Massimo De Luisa. Sin afiliación con NASA, ESA, SpaceX, CelesTrak™ ni otras agencias.',
     what_title: 'Qué recogemos',
     what_body:
-      'Las calculadoras corren en el navegador. No hace falta una cuenta. Si aceptas analytics, Google puede tratar datos de uso (páginas vistas, ubicación aproximada, dispositivo y navegador, referente). Cloudflare Web Analytics puede tratar datos técnicos similares con un beacon sin cookies. No vendemos datos personales.',
+      'Las calculadoras corren en el navegador. No hace falta una cuenta. En la UE, el resto del EEE, el Reino Unido y Suiza, la analítica permanece apagada hasta que pulses Aceptar. En los demás sitios permanece encendida hasta que la apagues. Cuando la analítica está encendida, Google puede tratar datos de uso (páginas vistas, ubicación aproximada, dispositivo y navegador, referente). Cloudflare Web Analytics puede tratar datos técnicos similares con un beacon sin cookies. No vendemos datos personales.',
     gtm_title: 'Google Tag Manager y Analytics',
     gtm_body:
-      'Cargamos Google Tag Manager (contenedor GTM-TP7284WJ). Con él podemos ejecutar Google Analytics 4. Las etiquetas que ponen cookies de analítica solo se disparan tras tu consentimiento. Hasta entonces Consent Mode mantiene analytics_storage y el almacenamiento publicitario en denied. Google es un encargado independiente; consulta su documentación de privacidad.',
+      'Cargamos Google Tag Manager (contenedor GTM-TP7284WJ). Con él podemos ejecutar Google Analytics 4. El almacenamiento publicitario (ad_storage, ad_user_data y ad_personalization) permanece apagado, también después de Aceptar. En la región opt-in (UE, resto del EEE, Reino Unido y Suiza) la analítica permanece apagada hasta que pulses Aceptar. En los demás sitios permanece encendida hasta que la apagues. Una elección guardada se conserva y prevalece sobre la región y Global Privacy Control. Google es un encargado independiente; consulta su documentación de privacidad.',
     cf_title: 'Cloudflare Web Analytics',
     cf_body:
-      'También cargamos un beacon cookieless de Cloudflare Web Analytics desde static.cloudflareinsights.com. Mide vistas y rendimiento agregados y no espera la elección de consentimiento de Google. No pone cookies publicitarias. Cloudflare es un encargado independiente; consulta la documentación de privacidad de Cloudflare.',
+      'El beacon cookieless de Cloudflare Web Analytics desde static.cloudflareinsights.com se inserta solo cuando la analítica está permitida. No se inserta antes de Aceptar en la región opt-in, ni después de Rechazar, ni cuando Global Privacy Control está activo y no hay una elección guardada. No pone cookies publicitarias. Cloudflare es un encargado independiente; consulta la documentación de privacidad de Cloudflare.',
     cookies_title: 'Cookies que usamos',
     cookies_body:
-      'Necesarios: idioma (sidus.locale) y elección de cookies (sidus.cookie-consent) en local storage. Google Analytics opcional (solo si aceptas): cookies como _ga y _gid. Cloudflare Web Analytics usa un beacon sin cookies. Puedes rechazar Google Analytics o reabrir la elección en Cookies del pie.',
+      'Necesarios: idioma (sidus.locale) y elección de cookies (sidus.cookie-consent) en local storage. Google Analytics opcional, cuando la analítica está permitida: cookies como _ga y _gid. Cloudflare Web Analytics usa un beacon sin cookies y solo se carga cuando la analítica está permitida. Reabre la elección desde Cookies o Tus opciones de privacidad en el pie.',
     legal_title: 'Base jurídica y conservación',
     legal_body:
-      'La analítica se basa en tu consentimiento (RGPD art. 6(1)(a)). Puedes retirarlo en cualquier momento. Los datos de analítica se conservan según la propiedad de Google Analytics (normalmente una ventana de meses). SIDUS no tiene una base de usuarios propia.',
+      'En la región opt-in (UE, resto del EEE, Reino Unido y Suiza) la analítica solo corre después de Aceptar. En los demás sitios corre hasta que la apagues, salvo que Global Privacy Control esté activo y no hayas guardado una elección. Una elección guardada se conserva. El almacenamiento publicitario permanece apagado. Puedes cambiar la elección en cualquier momento. Los datos de analítica se conservan según la propiedad de Google Analytics (normalmente una ventana de meses). SIDUS no tiene una base de usuarios propia.',
     rights_title: 'Tus derechos',
     rights_body:
       'Si aplica el RGPD o una ley similar, puedes pedir acceso, rectificación, supresión, limitación, oposición o portabilidad, y reclamar ante una autoridad de control. Retira el consentimiento desde el pie sin impedir el resto del sitio.',

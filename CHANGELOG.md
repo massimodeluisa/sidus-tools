@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Added opt-in consent for the EEA, the UK, and Switzerland, worked examples on twelve calculators, and the MCP card on tool pages.
+
+### Fixed
+
+- Gated analytics events until consent, corrected the 400 km period to 92.6 min, and aligned the privacy summary.
+- Stamped the consent regime on /home-alt.
+
 ## [1.0.0] - 2026-10-27
 
 ### Added

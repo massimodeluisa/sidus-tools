@@ -18,6 +18,8 @@ import { resolveSources } from './src/data/sources'
 import { toolOgMeta } from './src/lib/og/catalog'
 import { SITE_ORIGIN } from './src/lib/og/types'
 import { buildOgImageUrl } from './src/lib/og/url'
+import { applyPrivacyDocumentMarks, privacyRegimeForCountry, type PrivacyRegime } from './src/lib/privacy-regime'
+import { WORKED_EXAMPLE_DATE, workedExampleSentence } from './src/lib/worked-examples'
 
 /** Pure social / unfurl agents — prefer a small HTML card, not the full SPA body. */
 const SOCIAL_RE =
@@ -31,7 +33,7 @@ const BOT_RE =
   /bot|crawl|spider|slurp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Discordbot|Slackbot|SkypeUriPreview|vkShare|W3C_Validator|redditbot|Embedly|Quora Link Preview|Showyoubot|outbrain|pinterest|flipboard|tumblr|bitlybot|Applebot|Google-InspectionTool|GPTBot|ChatGPT|ClaudeBot|anthropic|Perplexity|Bytespider|OAI-SearchBot|meta-externalagent|opengraph|OpenGraph|iframely|metatags\.io|metainspector|unfurl|preview\.card|linkexpander|embedly|nuzzel|scoop\.it|baiduspider|yandex|duckduckbot|bingpreview|rogerbot|Valve|isready/i
 
 /** Site “content revised” signal for Last-Modified (ISO date, midnight UTC). */
-const CONTENT_REVISED = '2026-08-11T00:00:00.000Z'
+const CONTENT_REVISED = '2026-12-14T00:00:00.000Z'
 
 function isSocial(ua: string): boolean {
   return SOCIAL_RE.test(ua)
@@ -160,12 +162,17 @@ function toolCrawlerDocument(toolId: string, canonical: string): {
         `<li><a href="${escapeAttr(s.url)}">${escapeHtml(s.name)}</a> (${escapeHtml(s.org)}): ${escapeHtml(s.note)}</li>`,
     )
     .join('')
+  const example = workedExampleSentence(tool.id)
+  const exampleHtml = example
+    ? `<p data-worked-example="${escapeAttr(tool.id)}">${escapeHtml(example)}</p>`
+    : ''
   const bodyHtml = `<header>
 <nav aria-label="Primary"><a href="/">Home</a> · <a href="/tools">Tools</a> · <a href="/resources">Resources</a> · <a href="/llms.txt">llms.txt</a></nav>
 </header>
 <main>
   <h1>${escapeHtml(tool.title)}</h1>
   <p>${escapeHtml(tool.description)}</p>
+  ${exampleHtml}
   <p>SIDUS educational calculator. Category <strong>${escapeHtml(tool.category)}</strong>. Tags: ${tool.tags.map(escapeHtml).join(', ')}. Pure SI. Not flight software.</p>
   <h2>Formula</h2>
   <p><code>${escapeHtml(meta.formula)}</code></p>
@@ -187,6 +194,7 @@ function toolCrawlerDocument(toolId: string, canonical: string): {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         keywords: tool.tags.join(', '),
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        ...(example ? { dateModified: WORKED_EXAMPLE_DATE } : {}),
       },
       {
         '@type': 'BreadcrumbList',
@@ -268,10 +276,19 @@ async function loadIndexHtml(origin: string): Promise<string | null> {
   return html
 }
 
-async function spaResponse(url: URL, ctx: OgCtx, extraHeaders: Record<string, string> = {}) {
+async function spaResponse(
+  url: URL,
+  ctx: OgCtx,
+  marks: { regime: PrivacyRegime; globalPrivacyControl: boolean },
+  extraHeaders: Record<string, string> = {},
+) {
   const raw = await loadIndexHtml(url.origin)
   if (!raw) return null
-  const html = patchSpaHtml(raw, ctx)
+  const html = applyPrivacyDocumentMarks(
+    patchSpaHtml(raw, ctx),
+    marks.regime,
+    marks.globalPrivacyControl,
+  )
   return new Response(html, {
     status: 200,
     headers: {
@@ -300,6 +317,9 @@ export default async function middleware(request: Request) {
 
   const ctx = resolveOgCtx(url)
   const toolMatch = url.pathname.match(/^\/tools\/([^/]+)\/?$/)
+  const regime = privacyRegimeForCountry(request.headers.get('x-vercel-ip-country'))
+  const globalPrivacyControl = request.headers.get('sec-gpc') === '1'
+  const marks = { regime, globalPrivacyControl }
 
   // Social unfurlers: light shell (fast cards). AI/search bots get full SPA below.
   if (isSocial(ua)) {
@@ -361,7 +381,7 @@ export default async function middleware(request: Request) {
 
   // AI / search crawlers + normal app routes: full SPA (JSON-LD + rich SSR body)
   try {
-    const res = await spaResponse(url, ctx, {
+    const res = await spaResponse(url, ctx, marks, {
       'x-sidus-og-patch': '1',
       ...(isBot(ua) ? { 'x-sidus-bot-shell': 'spa-full' } : {}),
     })
@@ -374,5 +394,5 @@ export default async function middleware(request: Request) {
 }
 
 export const config = {
-  matcher: ['/', '/tools', '/tools/:path*', '/resources', '/privacy'],
+  matcher: ['/', '/tools', '/tools/:path*', '/resources', '/privacy', '/home-alt'],
 }
