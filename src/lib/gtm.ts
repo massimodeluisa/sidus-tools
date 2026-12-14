@@ -108,8 +108,14 @@ function pageContext(path: string): Record<string, unknown> {
   }
 }
 
+/** No gtag call and no dataLayer push unless analytics storage is granted. */
+function analyticsGranted(): boolean {
+  return analyticsStorageNow() === 'granted'
+}
+
 /** SPA page view for GA4 via the existing gtag helper and the dataLayer object. */
 export function trackPageView(path: string): void {
+  if (!analyticsGranted()) return
   const params = pageContext(path)
   gtag('event', 'page_view', params)
   window.dataLayer = window.dataLayer ?? []
@@ -117,6 +123,7 @@ export function trackPageView(path: string): void {
 }
 
 export function trackEvent(event: string, payload: Record<string, unknown> = {}): void {
+  if (!analyticsGranted()) return
   gtag('event', event, payload)
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push({ event, ...payload })

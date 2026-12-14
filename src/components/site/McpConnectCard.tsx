@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/shared/Panel'
+import { trackEvent } from '@/lib/gtm'
 
 /** Public remote MCP: no local install */
 export const SIDUS_MCP_URL = 'https://sidus.tools/api/mcp'
@@ -18,12 +19,14 @@ type Props = {
   className?: string
   /** Tool title. When set, the ask line uses mcp.ask_tool. */
   toolTitle?: string
+  /** Catalog id. Present on a tool page, absent on the homepage card. */
+  toolId?: string
 }
 
 /**
  * Public MCP connect card: remote URL first (no clone / no npm install).
  */
-export function McpConnectCard({ className, toolTitle }: Props) {
+export function McpConnectCard({ className, toolTitle, toolId }: Props) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<'url' | 'config' | null>(null)
 
@@ -33,6 +36,11 @@ export function McpConnectCard({ className, toolTitle }: Props) {
     try {
       await navigator.clipboard.writeText(text)
       setCopied(which)
+      trackEvent('mcp_copy', {
+        ...(toolId ? { tool_id: toolId } : {}),
+        surface: toolId ? 'tool' : 'home',
+        format: which === 'url' ? 'url' : 'json',
+      })
       window.setTimeout(() => setCopied(null), 2000)
     } catch {
       /* clipboard may be denied */

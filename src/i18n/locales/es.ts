@@ -311,7 +311,7 @@ export const es: TMessages = {
       'SIDUS (sidus.tools) es un proyecto educativo independiente de Massimo De Luisa. Sin afiliación con NASA, ESA, SpaceX, CelesTrak™ ni otras agencias.',
     what_title: 'Qué recogemos',
     what_body:
-      'Las calculadoras corren en el navegador. No hace falta una cuenta. Si aceptas analytics, Google puede tratar datos de uso (páginas vistas, ubicación aproximada, dispositivo y navegador, referente). Cloudflare Web Analytics puede tratar datos técnicos similares con un beacon sin cookies. No vendemos datos personales.',
+      'Las calculadoras corren en el navegador. No hace falta una cuenta. En la UE, el resto del EEE, el Reino Unido y Suiza, la analítica permanece apagada hasta que pulses Aceptar. En los demás sitios permanece encendida hasta que la apagues. Cuando la analítica está encendida, Google puede tratar datos de uso (páginas vistas, ubicación aproximada, dispositivo y navegador, referente). Cloudflare Web Analytics puede tratar datos técnicos similares con un beacon sin cookies. No vendemos datos personales.',
     gtm_title: 'Google Tag Manager y Analytics',
     gtm_body:
       'Cargamos Google Tag Manager (contenedor GTM-TP7284WJ). Con él podemos ejecutar Google Analytics 4. El almacenamiento publicitario (ad_storage, ad_user_data y ad_personalization) permanece apagado, también después de Aceptar. En la región opt-in (UE, resto del EEE, Reino Unido y Suiza) la analítica permanece apagada hasta que pulses Aceptar. En los demás sitios permanece encendida hasta que la apagues. Una elección guardada se conserva y prevalece sobre la región y Global Privacy Control. Google es un encargado independiente; consulta su documentación de privacidad.',

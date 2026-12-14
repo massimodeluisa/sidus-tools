@@ -168,7 +168,7 @@ export function ToolDetailPage() {
         </FullscreenToolShell>
         <div className="page-shell py-6">
           <WorkedExample toolId={tool.id} />
-          <McpConnectCard className="mt-6" toolTitle={tool.title} />
+          <McpConnectCard className="mt-6" toolTitle={tool.title} toolId={tool.id} />
         </div>
       </>
     )
@@ -262,7 +262,7 @@ export function ToolDetailPage() {
           </section>
         ) : null}
 
-        <McpConnectCard toolTitle={tool.title} />
+        <McpConnectCard toolTitle={tool.title} toolId={tool.id} />
 
         {showEdit ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4">

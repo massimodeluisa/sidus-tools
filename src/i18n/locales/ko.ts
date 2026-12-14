@@ -310,7 +310,7 @@ export const ko: TMessages = {
       'SIDUS(sidus.tools)는 Massimo De Luisa의 독립 교육 프로젝트입니다. NASA, ESA, SpaceX, CelesTrak™ 또는 다른 기관과 제휴하지 않습니다.',
     what_title: '수집 항목',
     what_body:
-      '계산기는 브라우저에서 실행됩니다. 계정은 필요 없습니다. 분석을 수락하면 Google이 사용 데이터(방문 페이지, 대략적 위치, 기기와 브라우저, 리퍼러)를 처리할 수 있습니다. Cloudflare Web Analytics는 쿠키 없는 비콘으로 비슷한 기술 사용 데이터를 처리할 수 있습니다. 개인 데이터는 판매하지 않습니다.',
+      '계산기는 브라우저에서 실행됩니다. 계정은 필요 없습니다. EU, EEA의 나머지, 영국, 스위스에서는 허용을 누르기 전까지 분석이 꺼져 있습니다. 그 밖에서는 끄기 전까지 분석이 켜져 있습니다. 분석이 켜져 있을 때 Google이 사용 데이터(방문 페이지, 대략적 위치, 기기와 브라우저, 리퍼러)를 처리할 수 있습니다. Cloudflare Web Analytics는 쿠키 없는 비콘으로 비슷한 기술 사용 데이터를 처리할 수 있습니다. 개인 데이터는 판매하지 않습니다.',
     gtm_title: 'Google Tag Manager와 Analytics',
     gtm_body:
       'Google Tag Manager(컨테이너 GTM-TP7284WJ)를 로드하며 Google Analytics 4를 실행할 수 있습니다. 광고 저장소(ad_storage, ad_user_data, ad_personalization)는 허용 이후에도 꺼진 채로 둡니다. 옵트인 지역(EU, EEA의 나머지, 영국, 스위스)에서는 허용을 누르기 전까지 분석이 꺼져 있습니다. 그 밖에서는 끄기 전까지 분석이 켜져 있습니다. 저장한 선택은 유지되며 지역과 Global Privacy Control보다 우선합니다. Google은 독립 처리자입니다. 자세한 내용은 Google 개인정보 문서를 보세요.',

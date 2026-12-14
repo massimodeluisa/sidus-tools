@@ -309,7 +309,7 @@ export const en = {
       'SIDUS (sidus.tools) is an independent educational project by Massimo De Luisa. There is no affiliation with NASA, ESA, SpaceX, CelesTrak™, or any other agency or catalog.',
     what_title: 'What we collect',
     what_body:
-      'The calculators run in your browser. We do not require an account. If you accept analytics, Google may process usage data (pages viewed, approximate location, device and browser type, referral). Cloudflare Web Analytics may process similar technical usage data through a cookieless beacon. We do not sell personal data.',
+      'The calculators run in your browser. We do not require an account. In the EU, the rest of the EEA, the UK, and Switzerland, analytics stays off until you press Accept. Elsewhere, analytics stays on until you turn it off. When analytics is on, Google may process usage data (pages viewed, approximate location, device and browser type, referral). Cloudflare Web Analytics may process similar technical usage data through a cookieless beacon. We do not sell personal data.',
     gtm_title: 'Google Tag Manager and Analytics',
     gtm_body:
       'We load Google Tag Manager (container GTM-TP7284WJ). Through it we may run Google Analytics 4. Advertising storage (ad_storage, ad_user_data, and ad_personalization) stays off, including after Accept. In the opt-in region (the EU, the rest of the EEA, the UK, and Switzerland) analytics stays off until you press Accept. Elsewhere analytics stays on until you turn it off. A stored choice is kept and overrides region and Global Privacy Control. Google is an independent processor; see Google privacy documentation for their terms.',

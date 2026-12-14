@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Copy, ExternalLink, Play } from 'lucide-react'
 import {
@@ -14,6 +15,7 @@ import {
 } from '@/lib/snippets'
 import { renderLiveCode, type LiveCodeValues } from '@/lib/snippets/live-values'
 import { tooltipProps } from '@/components/shared/tooltip'
+import { trackEvent } from '@/lib/gtm'
 import { cn } from '@/lib/utils'
 
 type Props = {
@@ -38,6 +40,7 @@ function ecosystemLabel(eco: CodeDep['ecosystem']): string {
 
 export function CodeExport({ formulaId, values }: Props) {
   const { t } = useTranslation()
+  const { id: toolId = '' } = useParams()
   const snippet = getSnippets(formulaId)
   const available = useMemo(
     () => CODE_LANGS.filter((l) => Boolean(snippet?.code[l.id]?.trim())),
@@ -80,6 +83,7 @@ export function CodeExport({ formulaId, values }: Props) {
     try {
       await navigator.clipboard.writeText(code)
       setCopied(true)
+      if (toolId) trackEvent('code_export', { tool_id: toolId, language: lang })
       window.setTimeout(() => setCopied(false), 1500)
     } catch {
       /* ignore */

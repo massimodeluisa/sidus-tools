@@ -62,11 +62,48 @@ describe('Consent Mode update', () => {
   })
 })
 
+function stubPage(regime: 'opt-in' | 'opt-out') {
+  window.dataLayer = []
+  vi.stubGlobal('document', {
+    title: 'Hohmann',
+    documentElement: {
+      getAttribute(name: string) {
+        if (name === 'data-privacy-regime') return regime
+        return null
+      },
+    },
+  })
+  Object.assign(window, {
+    location: { href: 'https://sidus.tools/tools/hohmann', hostname: 'sidus.tools' },
+  })
+}
+
+function eventNames(): string[] {
+  return (window.dataLayer ?? []).flatMap((row) => {
+    if (Array.isArray(row) === false && (row as { 0?: string; 1?: string })[0] === 'event') {
+      return [(row as { 1: string })[1]]
+    }
+    if (row && typeof row === 'object' && 'event' in row) {
+      return [String((row as { event: string }).event)]
+    }
+    return []
+  })
+}
+
 describe('measurement events', () => {
-  it('sends gtag events and keeps the dataLayer object', () => {
-    window.dataLayer = []
-    vi.stubGlobal('document', { title: 'Hohmann' })
-    Object.assign(window, { location: { href: 'https://sidus.tools/tools/hohmann', hostname: 'sidus.tools' } })
+  it('sends nothing for opt-in with no stored choice', () => {
+    stubPage('opt-in')
+    trackPageView('/tools/hohmann')
+    trackEvent('tool_view', { tool_id: 'hohmann' })
+    trackEvent('copy_link', { tool_id: 'hohmann' })
+    trackEvent('code_export', { tool_id: 'hohmann', language: 'python' })
+    trackEvent('mcp_copy', { tool_id: 'hohmann', surface: 'tool', format: 'url' })
+    expect(window.dataLayer).toEqual([])
+  })
+
+  it('sends gtag events and the dataLayer object when a choice is granted', () => {
+    stubPage('opt-in')
+    writeCookieConsent('granted')
     trackPageView('/tools/hohmann')
     trackEvent('tool_view', { tool_id: 'hohmann' })
     const rows = window.dataLayer ?? []
@@ -82,6 +119,27 @@ describe('measurement events', () => {
       page_location: 'https://sidus.tools/tools/hohmann',
     })
     expect(rows).toContainEqual({ event: 'tool_view', tool_id: 'hohmann' })
+  })
+
+  it('sends when opt-out has no Global Privacy Control', () => {
+    stubPage('opt-out')
+    trackPageView('/tools/hohmann')
+    trackEvent('tool_view', { tool_id: 'hohmann' })
+    expect(eventNames()).toEqual(['page_view', 'page_view', 'tool_view', 'tool_view'])
+  })
+
+  it('sends copy_link, code_export, and mcp_copy only when analytics is granted', () => {
+    stubPage('opt-out')
+    trackEvent('copy_link', { tool_id: 'hohmann' })
+    trackEvent('code_export', { tool_id: 'hohmann', language: 'python' })
+    trackEvent('mcp_copy', { surface: 'home', format: 'json' })
+    trackEvent('mcp_copy', { tool_id: 'hohmann', surface: 'tool', format: 'url' })
+    const rows = window.dataLayer ?? []
+    expect(rows).toContainEqual({ event: 'copy_link', tool_id: 'hohmann' })
+    expect(rows).toContainEqual({ event: 'code_export', tool_id: 'hohmann', language: 'python' })
+    expect(rows).toContainEqual({ event: 'mcp_copy', surface: 'home', format: 'json' })
+    expect(rows).toContainEqual({ event: 'mcp_copy', tool_id: 'hohmann', surface: 'tool', format: 'url' })
+    expect(eventNames().filter((name) => name === 'copy_link')).toHaveLength(2)
   })
 })
 

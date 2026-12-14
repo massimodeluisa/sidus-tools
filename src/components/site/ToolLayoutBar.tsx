@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowLeft,
@@ -23,6 +23,7 @@ import {
 } from '@/lib/tool-ui-layout'
 import { catalogFilterPath } from '@/lib/catalog-tags'
 import { tooltipProps } from '@/components/shared/tooltip'
+import { trackEvent } from '@/lib/gtm'
 import { cn } from '@/lib/utils'
 
 const BAR_PRESETS: LayoutPresetId[] = ['default', 'fullwidth']
@@ -339,6 +340,7 @@ export function ToolLayoutBar({
   doc,
 }: Props) {
   const { t } = useTranslation()
+  const { id: toolId = '' } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -437,6 +439,7 @@ export function ToolLayoutBar({
     try {
       await navigator.clipboard.writeText(window.location.href)
       setCopied(true)
+      if (toolId) trackEvent('copy_link', { tool_id: toolId })
       window.setTimeout(() => setCopied(false), 1500)
     } catch {
       /* ignore */

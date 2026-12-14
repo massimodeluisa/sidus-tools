@@ -305,7 +305,7 @@ export const zh: TMessages = {
       'SIDUS（sidus.tools）是 Massimo De Luisa 的独立教育项目。与 NASA、ESA、SpaceX、CelesTrak™ 或其他机构无隶属关系。',
     what_title: '我们收集什么',
     what_body:
-      '计算器在浏览器中运行。无需账户。若你接受分析，Google 可能处理使用数据（浏览页面、大致位置、设备和浏览器、引荐）。Cloudflare Web Analytics 可能通过无 Cookie 信标处理类似技术使用数据。我们不出售个人数据。',
+      '计算器在浏览器中运行。无需账户。在欧盟、欧洲经济区其余国家、英国和瑞士，分析在你按下接受之前保持关闭。其他地区在你关闭之前保持开启。分析开启时，Google 可能处理使用数据（浏览页面、大致位置、设备和浏览器、引荐）。Cloudflare Web Analytics 可能通过无 Cookie 信标处理类似技术使用数据。我们不出售个人数据。',
     gtm_title: 'Google Tag Manager 与 Analytics',
     gtm_body:
       '我们加载 Google Tag Manager（容器 GTM-TP7284WJ），可通过它运行 Google Analytics 4。广告存储（ad_storage、ad_user_data 和 ad_personalization）保持关闭，接受之后也是如此。在选择加入地区（欧盟、欧洲经济区其余国家、英国和瑞士），分析在你按下接受之前保持关闭。其他地区在你关闭之前保持开启。已保存的选择会保留，并优先于地区和 Global Privacy Control。Google 为独立处理方，详见其隐私文档。',

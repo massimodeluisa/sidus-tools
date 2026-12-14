@@ -311,7 +311,7 @@ export const ja: TMessages = {
       'SIDUS（sidus.tools）は Massimo De Luisa による独立した教育プロジェクトです。NASA、ESA、SpaceX、CelesTrak™ その他の機関との提携はありません。',
     what_title: '収集する情報',
     what_body:
-      '計算機はブラウザで動きます。アカウントは不要です。分析に同意すると、Google が利用データ（閲覧ページ、おおよその位置、端末とブラウザ、リファラ）を扱うことがあります。Cloudflare Web Analytics は Cookie なしビーコンで同様の技術データを扱うことがあります。個人データは販売しません。',
+      '計算機はブラウザで動きます。アカウントは不要です。EU、EEA の残り、英国、スイスでは、同意するを押すまで分析はオフです。それ以外では、オフにするまで分析はオンです。分析がオンのとき、Google が利用データ（閲覧ページ、おおよその位置、端末とブラウザ、リファラ）を扱うことがあります。Cloudflare Web Analytics は Cookie なしビーコンで同様の技術データを扱うことがあります。個人データは販売しません。',
     gtm_title: 'Google Tag Manager と Analytics',
     gtm_body:
       'Google Tag Manager（コンテナ GTM-TP7284WJ）を読み込み、Google Analytics 4 を実行することがあります。広告ストレージ（ad_storage、ad_user_data、ad_personalization）は同意するの後もオフのままです。オプトイン地域（EU、EEA の残り、英国、スイス）では、同意するまで分析はオフです。それ以外では、オフにするまで分析はオンです。保存した選択は保持され、地域と Global Privacy Control より優先されます。Google は独立した処理者です。詳細は Google のプライバシー文書を参照してください。',
