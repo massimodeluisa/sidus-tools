@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Gated analytics events until consent, corrected the 400 km period to 92.6 min, and aligned the privacy summary.
+- Stamped the consent regime on /home-alt.
 
 ## [1.0.0] - 2026-10-27
 

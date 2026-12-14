@@ -80,6 +80,20 @@ describe('privacy regime on the document', () => {
     expect(await missing!.text()).toContain('data-privacy-regime="opt-out"')
   })
 
+  it('stamps /home-alt for an opt-in country and a missing header', async () => {
+    expect(config.matcher).toContain('/home-alt')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(INDEX_FIXTURE)))
+    const optIn = await middleware(
+      new Request('https://sidus.tools/home-alt', { headers: { 'x-vercel-ip-country': 'DE' } }),
+    )
+    const optInHtml = await optIn!.text()
+    expect(optInHtml).toContain('data-privacy-regime="opt-in"')
+    expect(optInHtml).not.toContain('DE')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(INDEX_FIXTURE)))
+    const missing = await middleware(new Request('https://sidus.tools/home-alt'))
+    expect(await missing!.text()).toContain('data-privacy-regime="opt-out"')
+  })
+
   it('copies Sec-GPC onto the document', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(INDEX_FIXTURE)))
     const response = await middleware(

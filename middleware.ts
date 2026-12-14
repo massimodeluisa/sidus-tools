@@ -394,5 +394,5 @@ export default async function middleware(request: Request) {
 }
 
 export const config = {
-  matcher: ['/', '/tools', '/tools/:path*', '/resources', '/privacy'],
+  matcher: ['/', '/tools', '/tools/:path*', '/resources', '/privacy', '/home-alt'],
 }
