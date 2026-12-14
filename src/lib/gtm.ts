@@ -2,9 +2,14 @@
  * Google Tag Manager + Consent Mode v2 helpers.
  * Defaults are set inline in index.html before gtm.js (required).
  */
+import { resolveAnalyticsStorage, type PrivacyRegime } from './privacy-regime'
+
 export const GTM_ID = 'GTM-TP7284WJ'
 export const COOKIE_CONSENT_KEY = 'sidus.cookie-consent'
 export const COOKIE_CONSENT_REOPEN = 'sidus-open-cookie-consent'
+/** Cloudflare Web Analytics token already published in index.html. Do not rotate it here. */
+export const CLOUDFLARE_BEACON_TOKEN = '4d2c123952df439589d41f21f771a23a'
+const CLOUDFLARE_BEACON_ATTR = 'data-sidus-cf-beacon'
 
 export type TCookieConsent = 'granted' | 'denied'
 
@@ -13,12 +18,53 @@ declare global {
     dataLayer?: unknown[]
     gtag?: (...args: unknown[]) => void
   }
+  interface Navigator {
+    globalPrivacyControl?: boolean
+  }
 }
 
 /** Canonical gtag(): Consent Mode reads the arguments object, not a plain push. */
 export function gtag(..._args: unknown[]): void {
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push(arguments as unknown as Record<string, unknown>)
+}
+
+export function readPrivacyRegime(): PrivacyRegime {
+  if (typeof document === 'undefined') return 'opt-out'
+  return document.documentElement.getAttribute('data-privacy-regime') === 'opt-in' ? 'opt-in' : 'opt-out'
+}
+
+/** Header signal is copied onto the document; the browser signal is read here too. */
+export function readGlobalPrivacyControl(): boolean {
+  if (typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true) return true
+  if (typeof document === 'undefined') return false
+  return document.documentElement.getAttribute('data-gpc') === '1'
+}
+
+export function analyticsStorageNow(): TCookieConsent {
+  return resolveAnalyticsStorage({
+    regime: readPrivacyRegime(),
+    stored: readCookieConsent(),
+    globalPrivacyControl: readGlobalPrivacyControl(),
+  })
+}
+
+/**
+ * Insert the beacon once, and only when analytics is allowed.
+ * A later Reject cannot unsend a hit that already left the page.
+ */
+export function insertCloudflareBeacon(): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return
+  const host = window.location?.hostname
+  if (host === 'localhost' || host === '127.0.0.1') return
+  if (analyticsStorageNow() !== 'granted') return
+  if (document.querySelector(`script[${CLOUDFLARE_BEACON_ATTR}]`)) return
+  const script = document.createElement('script')
+  script.type = 'module'
+  script.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  script.setAttribute('data-cf-beacon', `{"token": "${CLOUDFLARE_BEACON_TOKEN}"}`)
+  script.setAttribute(CLOUDFLARE_BEACON_ATTR, '1')
+  document.body?.appendChild(script)
 }
 
 export function readCookieConsent(): TCookieConsent | null {
@@ -54,18 +100,24 @@ export function updateAnalyticsConsent(choice: TCookieConsent): void {
   })
 }
 
-/** SPA page view for GA4 via GTM (maps to page_view when analytics is granted). */
-export function trackPageView(path: string): void {
-  window.dataLayer = window.dataLayer ?? []
-  window.dataLayer.push({
-    event: 'page_view',
+function pageContext(path: string): Record<string, unknown> {
+  return {
     page_path: path,
-    page_title: document.title,
-    page_location: window.location.href,
-  })
+    page_title: typeof document === 'undefined' ? '' : document.title,
+    page_location: typeof window === 'undefined' ? '' : (window.location?.href ?? ''),
+  }
+}
+
+/** SPA page view for GA4 via the existing gtag helper and the dataLayer object. */
+export function trackPageView(path: string): void {
+  const params = pageContext(path)
+  gtag('event', 'page_view', params)
+  window.dataLayer = window.dataLayer ?? []
+  window.dataLayer.push({ event: 'page_view', ...params })
 }
 
 export function trackEvent(event: string, payload: Record<string, unknown> = {}): void {
+  gtag('event', event, payload)
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push({ event, ...payload })
 }

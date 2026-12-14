@@ -1,21 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-privacy-regime="opt-out">
   <head>
     <meta charset="UTF-8" />
     <!-- Consent Mode v2 defaults MUST run before gtm.js (EEA/UK, 2024+). -->
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <script>
+    <script id="sidus-consent-bootstrap">
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
       }
       window.gtag = gtag
+      var regime = document.documentElement.getAttribute('data-privacy-regime')
+      if (regime !== 'opt-in') regime = 'opt-out'
+      var stored = null
+      try {
+        var raw = localStorage.getItem('sidus.cookie-consent')
+        if (raw === 'granted' || raw === 'denied') stored = raw
+      } catch (e) {}
+      var gpc =
+        navigator.globalPrivacyControl === true ||
+        document.documentElement.getAttribute('data-gpc') === '1'
+      var analytics = 'denied'
+      if (stored === 'granted' || stored === 'denied') analytics = stored
+      else if (gpc) analytics = 'denied'
+      else if (regime === 'opt-out') analytics = 'granted'
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
-        analytics_storage: 'denied',
+        analytics_storage: analytics,
         functionality_storage: 'denied',
         personalization_storage: 'denied',
         security_storage: 'granted',
@@ -23,11 +37,6 @@
       })
       gtag('set', 'ads_data_redaction', true)
       gtag('set', 'url_passthrough', true)
-      try {
-        if (localStorage.getItem('sidus.cookie-consent') === 'granted') {
-          gtag('consent', 'update', { analytics_storage: 'granted' })
-        }
-      } catch (e) {}
     </script>
     <!-- Google Tag Manager -->
     <script>
@@ -186,7 +195,7 @@
             "description": "Open-source pure-SI space engineering calculators for orbital mechanics, propulsion, satellites, launch, RF, and crew ECLSS.",
             "inLanguage": ["en", "it", "de", "fr", "es", "ru", "zh", "ja", "ko", "pt"],
             "datePublished": "2026-01-01",
-            "dateModified": "2026-08-11",
+            "dateModified": "2026-12-14",
             "publisher": { "@id": "https://sidus.tools/#org" },
             "author": { "@id": "https://sidus.tools/#person" }
           },
@@ -229,10 +238,10 @@
             "image": "https://sidus.tools/assets/logo-512.png",
             "license": "https://github.com/massimodeluisa/sidus-tools/blob/main/LICENSE",
             "datePublished": "2026-01-01",
-            "dateModified": "2026-08-11",
+            "dateModified": "2026-12-14",
             "author": { "@id": "https://sidus.tools/#person" },
             "publisher": { "@id": "https://sidus.tools/#org" },
-            "featureList": "201 pure-SI calculators; public MCP at https://sidus.tools/api/mcp; multi-language UI; code export"
+            "featureList": "202 pure-SI calculators; public MCP at https://sidus.tools/api/mcp; multi-language UI; code export"
           },
           {
             "@type": "FAQPage",
@@ -314,7 +323,7 @@
           any agency or company.
         </p>
         <p>
-          As of 2026 the catalog ships <strong>201 live tools</strong> across
+          As of 2026 the catalog ships <strong>202 live tools</strong> across
           <strong>7 categories</strong> (orbital, propulsion, satellite, crew, geometry,
           planetary, utilities), with multi-source bibliographies (typically ≥3 references
           per formula tool) and multi-language code export. Earth gravitational parameter
@@ -343,7 +352,7 @@
             <tr><th>Metric</th><th>Value</th></tr>
           </thead>
           <tbody>
-            <tr><td>Live tools</td><td>201</td></tr>
+            <tr><td>Live tools</td><td>202</td></tr>
             <tr><td>Categories</td><td>7 (orbital, propulsion, satellite, crew, geometry, planetary, utilities)</td></tr>
             <tr><td>Default units</td><td>SI (m, s, kg, K, Pa, W)</td></tr>
             <tr><td>License</td><td>MIT</td></tr>
@@ -489,18 +498,5 @@
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Cloudflare Web Analytics: skip localhost (the beacon CORS-allows
-         http://localhost, not http://localhost:5173, and SPA param writes
-         would otherwise fill the console with rum failures). -->
-    <script type="module">
-      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const s = document.createElement('script')
-        s.type = 'module'
-        s.src = 'https://static.cloudflareinsights.com/beacon.min.js'
-        s.setAttribute('data-cf-beacon', '{"token": "4d2c123952df439589d41f21f771a23a"}')
-        document.body.appendChild(s)
-      }
-    </script>
-    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

@@ -182,6 +182,7 @@ export const fr: TMessages = {
     preview_3d: 'Aperçu 3D',
     sources: 'Sources',
     license: 'Licence',
+    worked_example: 'Exemple chiffré',
     back: 'Outils',
     created: 'Créé {{date}}',
     updated: 'Mis à jour {{date}}',
@@ -284,6 +285,7 @@ export const fr: TMessages = {
     opensource: '100 % open source · non lucratif',
     privacy: 'Confidentialité',
     cookies: 'Cookies',
+    privacy_choices: 'Vos choix de confidentialité',
     made: 'Fait avec',
     made_by: 'par',
     author: 'Massimo De Luisa',
@@ -292,7 +294,7 @@ export const fr: TMessages = {
   },
   cookie: {
     title: 'Cookies',
-    body: 'Nous utilisons des cookies d’analyse facultatifs (Google Analytics via Tag Manager) pour comprendre l’usage de SIDUS. Le stockage nécessaire reste actif. Vous pouvez modifier ce choix depuis le pied de page.',
+    body: 'Dans l’UE, le reste de l’EEE, le Royaume-Uni et la Suisse, l’analytics reste coupé jusqu’à ce que vous appuyiez sur Accepter. Ailleurs, il reste allumé jusqu’à ce que vous le coupiez. Le stockage publicitaire reste coupé. Un choix enregistré est conservé et prime sur la région et sur Global Privacy Control. Vous pouvez le rouvrir depuis le pied de page.',
     privacy: 'Avis de confidentialité',
     accept: 'Accepter',
     reject: 'Refuser',
@@ -303,7 +305,7 @@ export const fr: TMessages = {
       'Comment SIDUS utilise les cookies, Google Analytics via Tag Manager et Cloudflare Web Analytics. Consentement, conservation et vos droits.',
     kicker: 'Mentions',
     title: 'Confidentialité et cookies',
-    updated: 'Dernière mise à jour : 17 août 2026',
+    updated: 'Dernière mise à jour : 14 décembre 2026',
     who_title: 'Qui nous sommes',
     who_body:
       'SIDUS (sidus.tools) est un projet éducatif indépendant de Massimo De Luisa. Aucune affiliation avec la NASA, l’ESA, SpaceX, CelesTrak™ ou une autre agence.',
@@ -312,16 +314,16 @@ export const fr: TMessages = {
       'Les calculateurs tournent dans le navigateur. Aucun compte n\'est requis. Si vous acceptez les analytics, Google peut traiter des données d\'usage (pages vues, position approximative, appareil et navigateur, référent). Cloudflare Web Analytics peut traiter des données techniques similaires via une balise sans cookie. Nous ne vendons pas de données personnelles.',
     gtm_title: 'Google Tag Manager et Analytics',
     gtm_body:
-      'Nous chargeons Google Tag Manager (conteneur GTM-TP7284WJ). Il peut exécuter Google Analytics 4. Les balises qui déposent des cookies d’analyse ne partent qu’après consentement. D’ici là, Consent Mode garde analytics_storage et le stockage publicitaire en denied. Google est un sous-traitant indépendant ; voir sa documentation confidentialité.',
+      'Nous chargeons Google Tag Manager (conteneur GTM-TP7284WJ). Il peut exécuter Google Analytics 4. Le stockage publicitaire (ad_storage, ad_user_data et ad_personalization) reste coupé, y compris après Accepter. Dans la région opt-in (UE, reste de l’EEE, Royaume-Uni et Suisse) l’analytics reste coupé jusqu’à Accepter. Ailleurs il reste allumé jusqu’à ce que vous le coupiez. Un choix enregistré est conservé et prime sur la région et sur Global Privacy Control. Google est un sous-traitant indépendant ; voir sa documentation confidentialité.',
     cf_title: 'Cloudflare Web Analytics',
     cf_body:
-      'Nous chargeons aussi une balise Cloudflare Web Analytics sans cookie depuis static.cloudflareinsights.com. Elle mesure les vues et les performances en agrégat et n\'attend pas le consentement Google. Elle ne pose pas de cookies publicitaires. Cloudflare est un sous-traitant indépendant ; voir la documentation confidentialité de Cloudflare.',
+      'La balise Cloudflare Web Analytics sans cookie, depuis static.cloudflareinsights.com, n’est insérée que lorsque l’analytics est autorisé. Elle n’est pas insérée avant Accepter dans la région opt-in, ni après Refuser, ni lorsque Global Privacy Control est actif sans choix enregistré. Elle ne pose pas de cookies publicitaires. Cloudflare est un sous-traitant indépendant ; voir la documentation confidentialité de Cloudflare.',
     cookies_title: 'Cookies utilisés',
     cookies_body:
-      'Nécessaires : langue (sidus.locale) et choix de cookies (sidus.cookie-consent) en local storage. Google Analytics facultatif (seulement si vous acceptez) : cookies tels que _ga et _gid. Cloudflare Web Analytics utilise une balise sans cookie. Vous pouvez refuser Google Analytics ou rouvrir ce choix depuis Cookies dans le pied de page.',
+      'Nécessaires : langue (sidus.locale) et choix de cookies (sidus.cookie-consent) en local storage. Google Analytics facultatif, lorsque l’analytics est autorisé : cookies tels que _ga et _gid. Cloudflare Web Analytics utilise une balise sans cookie et ne se charge que lorsque l’analytics est autorisé. Rouvrez le choix depuis Cookies ou Vos choix de confidentialité dans le pied de page.',
     legal_title: 'Base légale et conservation',
     legal_body:
-      'L’analytics repose sur le consentement (RGPD art. 6(1)(a)). Vous pouvez le retirer à tout moment. Les données analytics sont conservées selon les réglages de la propriété Google Analytics (souvent une fenêtre de plusieurs mois). SIDUS n’a pas de base utilisateurs séparée.',
+      'Dans la région opt-in (UE, reste de l’EEE, Royaume-Uni et Suisse) l’analytics ne part qu’après Accepter. Ailleurs il reste allumé jusqu’à ce que vous le coupiez, sauf si Global Privacy Control est actif et qu’aucun choix n’est enregistré. Un choix enregistré est conservé. Le stockage publicitaire reste coupé. Vous pouvez changer le choix à tout moment. Les données analytics sont conservées selon les réglages de la propriété Google Analytics (souvent une fenêtre de plusieurs mois). SIDUS n’a pas de base utilisateurs séparée.',
     rights_title: 'Vos droits',
     rights_body:
       'Si le RGPD ou une loi similaire s’applique, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition ou la portabilité, et saisir une autorité de contrôle. Retirez le consentement depuis le pied de page sans bloquer le reste du site.',

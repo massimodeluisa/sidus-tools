@@ -6,7 +6,9 @@ import { getTool, suggestTools, TOOL_REDIRECTS } from '@/data/tools'
 import { resolveSources } from '@/data/sources'
 import { Panel } from '@/components/shared/Panel'
 import { SeoHead } from '@/components/site/SeoHead'
+import { McpConnectCard } from '@/components/site/McpConnectCard'
 import { trackEvent } from '@/lib/gtm'
+import { WORKED_EXAMPLE_DATE, workedExampleSentence } from '@/lib/worked-examples'
 import { EditOnGitHub, toolSourcePath } from '@/components/site/EditOnGitHub'
 import { PrecisionPanel } from '@/components/site/PrecisionPanel'
 import { ToolLayoutBar } from '@/components/site/ToolLayoutBar'
@@ -127,6 +129,8 @@ export function ToolDetailPage() {
   const description = hasParams
     ? t('tools.live_si_blurb', { title: tool.title, blurb: meta.blurb })
     : tool.description
+  const exampleSentence = workedExampleSentence(tool.id)
+  const dateModified = exampleSentence ? WORKED_EXAMPLE_DATE : tool.updated
 
   const seo = (
     <SeoHead
@@ -146,7 +150,7 @@ export function ToolDetailPage() {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         keywords: tool.tags.join(', '),
         ...(tool.created ? { datePublished: tool.created } : {}),
-        ...(tool.updated ? { dateModified: tool.updated } : {}),
+        ...(dateModified ? { dateModified } : {}),
       }}
     />
   )
@@ -155,12 +159,18 @@ export function ToolDetailPage() {
      tool component draws its own overlay chrome on top of the canvas. */
   if (tool.fullscreen) {
     return (
-      <FullscreenToolShell>
-        {seo}
-        <ToolUiLayoutProvider value={ui}>
-          <ToolRenderer id={tool.id} />
-        </ToolUiLayoutProvider>
-      </FullscreenToolShell>
+      <>
+        <FullscreenToolShell>
+          {seo}
+          <ToolUiLayoutProvider value={ui}>
+            <ToolRenderer id={tool.id} />
+          </ToolUiLayoutProvider>
+        </FullscreenToolShell>
+        <div className="page-shell py-6">
+          <WorkedExample toolId={tool.id} />
+          <McpConnectCard className="mt-6" toolTitle={tool.title} />
+        </div>
+      </>
     )
   }
 
@@ -214,6 +224,8 @@ export function ToolDetailPage() {
           </ToolUiLayoutProvider>
         </section>
 
+        <WorkedExample toolId={tool.id} />
+
         {showPrecision ? (
           <section data-tool-block="precision" className="relative w-full min-w-0">
             <PrecisionPanel toolId={tool.id} />
@@ -250,6 +262,8 @@ export function ToolDetailPage() {
           </section>
         ) : null}
 
+        <McpConnectCard toolTitle={tool.title} />
+
         {showEdit ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4">
             <EditOnGitHub path={toolSourcePath(tool.id)} />
@@ -258,6 +272,22 @@ export function ToolDetailPage() {
         ) : null}
       </div>
     </div>
+  )
+}
+
+function WorkedExample({ toolId }: { toolId: string }) {
+  const { t } = useTranslation()
+  const sentence = workedExampleSentence(toolId)
+  if (!sentence) return null
+  return (
+    <section data-tool-block="example" className="relative w-full min-w-0">
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+        {t('tool.worked_example')}
+      </p>
+      <p data-worked-example={toolId} className="mt-2 text-sm leading-relaxed text-muted">
+        {sentence}
+      </p>
+    </section>
   )
 }
 

@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   COOKIE_CONSENT_REOPEN,
+  insertCloudflareBeacon,
   readCookieConsent,
+  readPrivacyRegime,
   updateAnalyticsConsent,
   writeCookieConsent,
   type TCookieConsent,
 } from '@/lib/gtm'
 
 /**
- * GDPR banner wired to Consent Mode v2.
- * Defaults are denied in index.html before gtm.js. This only updates after a choice.
+ * Consent dialog. The inline script in index.html sets Consent Mode before gtm.js.
+ * The dialog opens only for an opt-in region with no stored choice.
  */
 export function CookieConsent() {
   const { t } = useTranslation()
@@ -19,11 +21,9 @@ export function CookieConsent() {
 
   useEffect(() => {
     const stored = readCookieConsent()
-    if (stored === 'granted') {
-      updateAnalyticsConsent('granted')
-    } else if (stored === null) {
-      setOpen(true)
-    }
+    if (stored === 'granted' || stored === 'denied') updateAnalyticsConsent(stored)
+    if (stored === null && readPrivacyRegime() === 'opt-in') setOpen(true)
+    insertCloudflareBeacon()
     const reopen = () => setOpen(true)
     window.addEventListener(COOKIE_CONSENT_REOPEN, reopen)
     return () => window.removeEventListener(COOKIE_CONSENT_REOPEN, reopen)
@@ -32,6 +32,7 @@ export function CookieConsent() {
   function choose(choice: TCookieConsent) {
     writeCookieConsent(choice)
     updateAnalyticsConsent(choice)
+    if (choice === 'granted') insertCloudflareBeacon()
     setOpen(false)
   }
 

@@ -180,6 +180,7 @@ export const zh: TMessages = {
     preview_3d: '三维预览',
     sources: '来源',
     license: '许可',
+    worked_example: '演算示例',
     back: '工具',
     created: '创建 {{date}}',
     updated: '更新 {{date}}',
@@ -279,6 +280,7 @@ export const zh: TMessages = {
     opensource: '100% 开源 · 非营利',
     privacy: '隐私',
     cookies: 'Cookie',
+    privacy_choices: '你的隐私选择',
     made: '用',
     made_by: '由',
     author: 'Massimo De Luisa',
@@ -287,7 +289,7 @@ export const zh: TMessages = {
   },
   cookie: {
     title: 'Cookie',
-    body: '我们使用可选的分析 Cookie（通过 Tag Manager 的 Google Analytics）了解 SIDUS 的使用情况。必要存储始终开启。之后可在页脚更改选择。',
+    body: '在欧盟、欧洲经济区其余国家、英国和瑞士，分析在你按下接受之前保持关闭。其他地区在你关闭之前保持开启。广告存储保持关闭。已保存的选择会保留，并优先于地区和 Global Privacy Control。你可以在页脚重新打开。',
     privacy: '隐私说明',
     accept: '接受',
     reject: '拒绝',
@@ -297,7 +299,7 @@ export const zh: TMessages = {
     seo_description: 'SIDUS 如何通过 Tag Manager 使用 Cookie、Google Analytics 以及 Cloudflare Web Analytics。同意、保留期限与你的权利。',
     kicker: '法律',
     title: '隐私与 Cookie',
-    updated: '最近更新：2026 年 8 月 17 日',
+    updated: '最近更新：2026 年 12 月 14 日',
     who_title: '我们是谁',
     who_body:
       'SIDUS（sidus.tools）是 Massimo De Luisa 的独立教育项目。与 NASA、ESA、SpaceX、CelesTrak™ 或其他机构无隶属关系。',
@@ -306,16 +308,16 @@ export const zh: TMessages = {
       '计算器在浏览器中运行。无需账户。若你接受分析，Google 可能处理使用数据（浏览页面、大致位置、设备和浏览器、引荐）。Cloudflare Web Analytics 可能通过无 Cookie 信标处理类似技术使用数据。我们不出售个人数据。',
     gtm_title: 'Google Tag Manager 与 Analytics',
     gtm_body:
-      '我们加载 Google Tag Manager（容器 GTM-TP7284WJ），可通过它运行 Google Analytics 4。设置分析 Cookie 的标签仅在你同意后触发。此前 Consent Mode 将 analytics_storage 与广告存储保持为 denied。Google 为独立处理方，详见其隐私文档。',
+      '我们加载 Google Tag Manager（容器 GTM-TP7284WJ），可通过它运行 Google Analytics 4。广告存储（ad_storage、ad_user_data 和 ad_personalization）保持关闭，接受之后也是如此。在选择加入地区（欧盟、欧洲经济区其余国家、英国和瑞士），分析在你按下接受之前保持关闭。其他地区在你关闭之前保持开启。已保存的选择会保留，并优先于地区和 Global Privacy Control。Google 为独立处理方，详见其隐私文档。',
     cf_title: 'Cloudflare Web Analytics',
     cf_body:
-      '我们还会从 static.cloudflareinsights.com 加载无 Cookie 的 Cloudflare Web Analytics 信标。它统计汇总的浏览量与性能，不等待 Google 同意选择。它不设置广告 Cookie。Cloudflare 是独立处理者；请参阅 Cloudflare 隐私文档。',
+      '来自 static.cloudflareinsights.com 的无 Cookie Cloudflare Web Analytics 信标只在允许分析时插入。在选择加入地区，接受之前不插入；拒绝之后不插入；Global Privacy Control 开启且没有已保存选择时也不插入。它不设置广告 Cookie。Cloudflare 是独立处理者；请参阅 Cloudflare 隐私文档。',
     cookies_title: '我们使用的 Cookie',
     cookies_body:
-      '必要：语言（sidus.locale）和 Cookie 选择（sidus.cookie-consent）保存在 local storage。可选 Google Analytics（仅在同意后）：如 _ga 和 _gid。Cloudflare Web Analytics 使用无 Cookie 信标。你可以拒绝 Google 分析，或从页脚 Cookies 重新打开选择。',
+      '必要：语言（sidus.locale）和 Cookie 选择（sidus.cookie-consent）保存在 local storage。允许分析时的可选 Google Analytics：如 _ga 和 _gid。Cloudflare Web Analytics 使用无 Cookie 信标，并且只在允许分析时加载。可从页脚的 Cookie 或你的隐私选择重新打开。',
     legal_title: '法律依据与保留',
     legal_body:
-      '分析基于同意（GDPR 第 6(1)(a) 条）。可随时撤回。分析数据按 Google Analytics 媒体资源设置保留（通常为滚动数月）。SIDUS 没有单独的用户数据库。',
+      '在选择加入地区（欧盟、欧洲经济区其余国家、英国和瑞士），分析只在你按下接受之后运行。其他地区在你关闭之前保持运行，除非 Global Privacy Control 开启且你没有保存选择。已保存的选择会保留。广告存储保持关闭。你可以随时更改选择。分析数据按 Google Analytics 媒体资源设置保留（通常为滚动数月）。SIDUS 没有单独的用户数据库。',
     rights_title: '你的权利',
     rights_body:
       '若适用 GDPR 或类似法律，你可以请求访问、更正、删除、限制、反对或可携，并向监管机构投诉。可在页脚撤回同意，不影响其他功能。',

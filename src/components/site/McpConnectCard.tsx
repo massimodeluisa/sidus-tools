@@ -16,17 +16,18 @@ const CONFIG_SNIPPET = `{
 
 type Props = {
   className?: string
+  /** Tool title. When set, the ask line uses mcp.ask_tool. */
+  toolTitle?: string
 }
 
 /**
- * Public MCP connect card (home): remote URL first (no clone / no npm install).
- * Not shown on individual tool pages.
+ * Public MCP connect card: remote URL first (no clone / no npm install).
  */
-export function McpConnectCard({ className }: Props) {
+export function McpConnectCard({ className, toolTitle }: Props) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<'url' | 'config' | null>(null)
 
-  const askHint = t('mcp.ask_generic')
+  const askHint = toolTitle ? t('mcp.ask_tool', { tool: toolTitle }) : t('mcp.ask_generic')
 
   async function copy(text: string, which: 'url' | 'config') {
     try {

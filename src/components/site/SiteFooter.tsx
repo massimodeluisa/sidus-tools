@@ -252,6 +252,16 @@ export function SiteFooter() {
                 <span className="text-border-strong" aria-hidden>
                   ·
                 </span>
+                <button
+                  type="button"
+                  onClick={() => openCookiePreferences()}
+                  className="uppercase tracking-[0.12em] text-muted transition-colors hover:text-fg"
+                >
+                  {t('footer.privacy_choices')}
+                </button>
+                <span className="text-border-strong" aria-hidden>
+                  ·
+                </span>
                 <span className="normal-case tracking-normal">sidus.tools</span>
               </div>
               <p className="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-muted">

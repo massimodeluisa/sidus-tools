@@ -182,6 +182,7 @@ export const ja: TMessages = {
     preview_3d: '3D プレビュー',
     sources: 'ソース',
     license: 'ライセンス',
+    worked_example: '計算例',
     back: 'ツール',
     created: '作成 {{date}}',
     updated: '更新 {{date}}',
@@ -284,6 +285,7 @@ export const ja: TMessages = {
     opensource: '100% オープンソース · 非営利',
     privacy: 'プライバシー',
     cookies: 'Cookie',
+    privacy_choices: 'プライバシーの選択',
     made: 'Made with',
     made_by: 'by',
     author: 'Massimo De Luisa',
@@ -292,7 +294,7 @@ export const ja: TMessages = {
   },
   cookie: {
     title: 'Cookie',
-    body: 'SIDUS の利用状況を把握するため、任意の分析 Cookie（Tag Manager 経由の Google Analytics）を使います。必須の保存は常に有効です。後からフッターで変更できます。',
+    body: 'EU、EEA の残り、英国、スイスでは、同意するを押すまで分析はオフです。それ以外では、オフにするまで分析はオンです。広告ストレージはオフのままです。保存した選択は保持され、地域と Global Privacy Control より優先されます。フッターから開き直せます。',
     privacy: 'プライバシーに関する通知',
     accept: '同意する',
     reject: '拒否する',
@@ -303,7 +305,7 @@ export const ja: TMessages = {
       'SIDUS が Tag Manager 経由の Cookie と Google Analytics、および Cloudflare Web Analytics を使う方法。同意、保管、権利。',
     kicker: '法務',
     title: 'プライバシーと Cookie',
-    updated: '最終更新: 2026年8月17日',
+    updated: '最終更新: 2026年12月14日',
     who_title: '運営者',
     who_body:
       'SIDUS（sidus.tools）は Massimo De Luisa による独立した教育プロジェクトです。NASA、ESA、SpaceX、CelesTrak™ その他の機関との提携はありません。',
@@ -312,16 +314,16 @@ export const ja: TMessages = {
       '計算機はブラウザで動きます。アカウントは不要です。分析に同意すると、Google が利用データ（閲覧ページ、おおよその位置、端末とブラウザ、リファラ）を扱うことがあります。Cloudflare Web Analytics は Cookie なしビーコンで同様の技術データを扱うことがあります。個人データは販売しません。',
     gtm_title: 'Google Tag Manager と Analytics',
     gtm_body:
-      'Google Tag Manager（コンテナ GTM-TP7284WJ）を読み込み、Google Analytics 4 を実行することがあります。分析 Cookie を置くタグは同意後にのみ発火します。それまでは Consent Mode が analytics_storage と広告ストレージを denied に保ちます。Google は独立した処理者です。詳細は Google のプライバシー文書を参照してください。',
+      'Google Tag Manager（コンテナ GTM-TP7284WJ）を読み込み、Google Analytics 4 を実行することがあります。広告ストレージ（ad_storage、ad_user_data、ad_personalization）は同意するの後もオフのままです。オプトイン地域（EU、EEA の残り、英国、スイス）では、同意するまで分析はオフです。それ以外では、オフにするまで分析はオンです。保存した選択は保持され、地域と Global Privacy Control より優先されます。Google は独立した処理者です。詳細は Google のプライバシー文書を参照してください。',
     cf_title: 'Cloudflare Web Analytics',
     cf_body:
-      'static.cloudflareinsights.com から Cookie なしの Cloudflare Web Analytics ビーコンも読み込みます。集計のページビューと性能を測り、Google の同意選択を待ちません。広告 Cookie は置きません。Cloudflare は独立した処理者です。Cloudflare のプライバシー文書を参照してください。',
+      'static.cloudflareinsights.com の Cookie なし Cloudflare Web Analytics ビーコンは、分析が許されたときだけ挿入します。オプトイン地域で同意する前、拒否するの後、および Global Privacy Control がオンで保存した選択がないときは挿入しません。広告 Cookie は置きません。Cloudflare は独立した処理者です。Cloudflare のプライバシー文書を参照してください。',
     cookies_title: '使用する Cookie',
     cookies_body:
-      '必須: 言語（sidus.locale）と Cookie 選択（sidus.cookie-consent）を local storage に保存。任意の Google Analytics（同意後のみ）: _ga や _gid。Cloudflare Web Analytics は Cookie なしビーコンです。フッターの Cookies から Google 分析を拒否または再選択できます。',
+      '必須: 言語（sidus.locale）と Cookie 選択（sidus.cookie-consent）を local storage に保存。分析が許されたときの任意の Google Analytics: _ga や _gid。Cloudflare Web Analytics は Cookie なしビーコンで、分析が許されたときだけ読み込みます。フッターの Cookie またはプライバシーの選択から開き直せます。',
     legal_title: '法的根拠と保存',
     legal_body:
-      '分析は同意（GDPR 6条1項(a)）に基づきます。いつでも撤回できます。分析データは Google Analytics プロパティの設定に従い保持されます（通常は数か月のローリング）。SIDUS に別のユーザーデータベースはありません。',
+      'オプトイン地域（EU、EEA の残り、英国、スイス）では、同意するまで分析は動きません。それ以外では、オフにするまで分析は動きます。ただし Global Privacy Control がオンで選択が保存されていない場合を除きます。保存した選択は保持されます。広告ストレージはオフのままです。選択はいつでも変えられます。分析データは Google Analytics プロパティの設定に従い保持されます（通常は数か月のローリング）。SIDUS に別のユーザーデータベースはありません。',
     rights_title: 'あなたの権利',
     rights_body:
       'GDPR または類似の法が適用される場合、アクセス、訂正、削除、制限、異議、ポータビリティを求め、監督機関に苦情を申し立てることができます。フッターから同意を撤回しても、サイトの他の利用は妨げられません。',
