@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Updated the site, MCP SDK, and test toolchain dependencies.
+- Updated the site, MCP SDK, and test toolchain dependencies, including the translation adapter for i18next 27.
 
 ### Added
 

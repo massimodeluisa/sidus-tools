@@ -37,7 +37,7 @@ import {
   TRACK_BUCKET_MS,
 } from './orbital-view/propagation'
 import { buildSkyBodies, geocentricEciOf } from './orbital-view/sky-bodies'
-import { satelliteTooltip, skyBodyTooltip } from './orbital-view/tooltips'
+import { satelliteTooltip, skyBodyTooltip, type TooltipTranslate } from './orbital-view/tooltips'
 import {
   isMegaConstellationMember,
   resolveSatelliteDetail,
@@ -153,6 +153,10 @@ const SCENES = ['globe', 'solar'] as const
  */
 export function OrbitalViewTool() {
   const { t } = useTranslation()
+  const translateOrbitalText = useCallback<TooltipTranslate>(
+    (key, options) => (options ? t(key, options) : t(key)),
+    [t],
+  )
   const [params, setParams] = useToolSearchParams({ scene: strParam('globe', SCENES) })
   const onGlobe = params.scene !== 'solar'
   const compactChrome = useCompactChrome()
@@ -248,7 +252,7 @@ export function OrbitalViewTool() {
     sats: p.sats,
     groups: p.groups,
     syncUrl: setP,
-    t,
+    t: translateOrbitalText,
   })
   const {
     selected,
@@ -693,18 +697,20 @@ export function OrbitalViewTool() {
   const satelliteTooltipFor = useCallback(
     (catnr: string) => {
       const entry = propagators.find((candidate) => candidate.catnr === catnr)
-      const tip = entry?.satrec ? satelliteTooltip(entry.satrec, entry.name, liveMarkerMs, t) : null
+      const tip = entry?.satrec
+        ? satelliteTooltip(entry.satrec, entry.name, liveMarkerMs, translateOrbitalText)
+        : null
       if (!tip) return null
       const link = detailByCatnr.get(catnr)
       if (!link) return tip
       return { ...tip, href: link.href, linkLabel: t('fields.globe_grokipedia') }
     },
-    [propagators, liveMarkerMs, t, detailByCatnr],
+    [propagators, liveMarkerMs, translateOrbitalText, t, detailByCatnr],
   )
 
   const skyTooltipFor = useCallback(
-    (bodyId: string) => skyBodyTooltip(bodyId, solarInstantMs, t),
-    [solarInstantMs, t],
+    (bodyId: string) => skyBodyTooltip(bodyId, solarInstantMs, translateOrbitalText),
+    [solarInstantMs, translateOrbitalText],
   )
 
   /*
