@@ -22,7 +22,7 @@ import { SKY_BODY_IDS } from '@/components/viz/globe/celestial'
 import { eclipticLonLatDeg, formatAngularDiameter, formatSignedDeg } from './sky-math'
 import { geocentricEciOf } from './sky-bodies'
 
-export type TooltipTranslate = (key: string, options?: Record<string, unknown>) => string
+export type TooltipTranslate = (key: string, options?: Record<string, string | number>) => string
 
 export type Tooltip = {
   title: string
